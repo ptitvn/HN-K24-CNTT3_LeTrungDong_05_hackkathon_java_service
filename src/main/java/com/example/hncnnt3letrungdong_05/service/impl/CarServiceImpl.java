@@ -13,7 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class CarServiceImpl implements CarService {
+public abstract class CarServiceImpl implements CarService {
     private final CarRepository carRepository;
 
     @Override
@@ -32,28 +32,18 @@ public class CarServiceImpl implements CarService {
     }
 
     @Override
-    public CarResponseDTO putUpdate(Long id, CarRequesDTO CarDTO) {
-        return null;
-    }
-
-    @Override
-    public CarResponseDTO patchUpdate(Long id, CarRequesDTO carDTO) {
-        return null;
-    }
-
-    @Transactional
-    @Override
-    public CarResponseDTO putUpdate(Long id, CarResponseDTO carDTO){
+    public CarResponseDTO putUpdate(Long id, CarRequesDTO carDTO) {
         Car car = carRepository.findById(id).orElse(null);
         car.setBrand(carDTO.getBrand());
         car.setModel(carDTO.getModel());
         car.setPrice(carDTO.getPrice());
         Car saved = carRepository.save(car);
         return mapToResponse(saved);
+
     }
 
     @Override
-    public CarResponseDTO patchUpdate(Long id, CarResponseDTO carDTO){
+    public CarResponseDTO patchUpdate(Long id, CarRequesDTO carDTO) {
         Car car = carRepository.findById(id).orElse(null);
         if (carDTO.getBrand() != null){
             car.setBrand(carDTO.getBrand());
@@ -66,7 +56,9 @@ public class CarServiceImpl implements CarService {
         }
         Car saved = carRepository.save(car);
         return mapToResponse(saved);
+
     }
+
     @Override
     public void delete(Long id){
         Car car = carRepository.findById(id).orElse(null);

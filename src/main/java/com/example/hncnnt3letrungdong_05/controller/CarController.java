@@ -35,6 +35,7 @@ public class CarController {
     public ResponseEntity<CarResponseDTO> put(@PathVariable Long id, @Valid @RequestBody CarRequesDTO carDTO){
         return new ResponseEntity<>(carService.putUpdate(id, carDTO), HttpStatus.OK);
     }
+
     @PatchMapping ("/{id}")
     public ResponseEntity<CarResponseDTO> patch(@PathVariable Long id,  @RequestBody CarRequesDTO carDTO){
         return new ResponseEntity<>(carService.patchUpdate(id, carDTO), HttpStatus.OK);
